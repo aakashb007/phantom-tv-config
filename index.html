@@ -164,7 +164,7 @@ async function preview(kind) { // browser preview only: same files, no YouTube r
 // ---------- cards and rows
 function card(ch, i, listId) {
   const isFav = S.favs.includes(ch.id), logo = !/ytimg\.com/.test(ch.img || "");
-  const pic = ch.img ? `<img loading="lazy" class="${logo ? "logoimg" : ""}" src="${esc(ch.img)}" alt="" onerror="this.remove()">` : "";
+  const pic = ch.img ? `<img loading="lazy" class="${logo ? "logoimg" : ""}" src="${esc(ch.img)}" alt="" onload="this.previousElementSibling && this.previousElementSibling.remove()" onerror="this.remove()">` : "";
   return `<button class="card f" data-l="${listId}" data-i="${i}">
     <div class="pic"><span class="ini">${esc((ch.n || "?").slice(0, 2).toUpperCase())}</span>${pic}</div>
     ${ch.live ? '<span class="badge pill">LIVE</span>' : ""}${isFav ? '<span class="star">★</span>' : ""}
@@ -181,6 +181,7 @@ function row(title, list, extra) {
 }
 
 function renderHome() {
+  const keep = focusKey();
   for (const k in LISTS) delete LISTS[k];
   let h = "";
   if (S.multi.length) h += row("Multi-View" + (S.locked ? "  ·  locked" : ""), S.multi, { lead: actionCard("Open Multi-View", "▦", "multi") });
@@ -193,14 +194,16 @@ function renderHome() {
   else h += '<div class="status">Finding live cams…</div>';
   if (D.iptv) for (const [f, v, name] of IPTV_ROWS) {
     const l = D.iptv.filter(c => (f === "c" ? c.c : c.t) === v); h += row(name, l, { more: "iptv:" + f + ":" + v }); }
-  const keep = focusKey();
   $("#rows").innerHTML = h;
   restoreFocus(keep);
 }
-function focusKey() { const a = document.activeElement; return a && a.classList.contains("f") ? (a.dataset.go || a.dataset.act || (a.querySelector(".nm") || {}).textContent) : null; }
+// Same item after a redraw: nav button, action card, or channel (by id + row title, as a channel can sit in several rows).
+const fkey = e => e.dataset.go ? "go:" + e.dataset.go : e.dataset.act ? "act:" + e.dataset.act
+  : e.dataset.l ? "ch:" + (LISTS[e.dataset.l] && LISTS[e.dataset.l][+e.dataset.i] || {}).id + "@" + ((e.closest(".row") || {}).firstChild || {}).textContent : null;
+function focusKey() { const a = document.activeElement; return a && a.classList.contains("f") ? fkey(a) : null; }
 function restoreFocus(k) {
   if (!k) return;
-  const el = [...document.querySelectorAll("#" + view + " .f, .bar .f")].find(e => (e.dataset.go || e.dataset.act || (e.querySelector(".nm") || {}).textContent) === k);
+  const el = [...document.querySelectorAll("#" + view + " .f, .bar .f")].find(e => fkey(e) === k);
   if (el) el.focus({ preventScroll: true });
 }
 
