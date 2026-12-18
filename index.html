@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phantom Live TV</title>
+<style>
+:root { --bg:#000; --red:#E50914; --card:#1c1c1c; --panel:#141414; --white:#fff; --grey:#b3b3b3; --dim:#6d6d6d; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { background:var(--bg); color:var(--white); font-family:"Roboto Condensed","sans-serif-condensed","Arial Narrow",sans-serif; overflow-x:hidden; }
+body { font-size:15px; -webkit-tap-highlight-color:transparent; }
+button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+.f { outline:none; }
+.hidden { display:none !important; }
+
+/* top bar */
+.bar { position:fixed; top:0; left:0; right:0; z-index:20; display:flex; align-items:center; gap:6px; padding:14px 40px 26px;
+  background:linear-gradient(#000d, #0000); }
+.logo { font-weight:700; font-size:22px; letter-spacing:.5px; margin-right:18px; white-space:nowrap; }
+.logo b { color:var(--red); }
+.nav { padding:6px 12px; border-radius:16px; font-size:15px; color:var(--grey); white-space:nowrap; }
+.nav:focus, .nav:hover { background:var(--white); color:#000; }
+.credit { margin-left:auto; font-size:12px; color:var(--dim); white-space:nowrap; }
+
+/* hero */
+.hero { position:relative; height:300px; overflow:hidden; }
+.hero img { position:absolute; right:0; top:0; width:64%; height:100%; object-fit:cover; opacity:.85; }
+.hero img.logoimg { object-fit:contain; padding:60px 80px 40px; opacity:.9; }
+.hero::before { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(90deg, #000 30%, #000d 45%, #0000 75%); }
+.hero::after { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(#0000 55%, #000); }
+.hero .txt { position:absolute; left:40px; bottom:18px; width:55%; z-index:2; }
+.tags { display:flex; align-items:center; gap:10px; color:var(--grey); font-size:15px; }
+.pill { background:var(--red); color:#fff; font-weight:700; font-size:12px; padding:2px 7px; border-radius:3px; letter-spacing:.5px; }
+.hero h1 { font-size:40px; line-height:1.05; margin:10px 0 8px; text-shadow:0 2px 12px #0009;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.hero p { color:var(--grey); font-size:15px; }
+
+/* rows */
+.row { margin:4px 0 14px; }
+.row h2 { font-size:19px; font-weight:700; padding:0 40px 8px; }
+.strip { display:flex; gap:10px; overflow-x:auto; padding:6px 40px 10px; scrollbar-width:none; }
+.strip::-webkit-scrollbar { display:none; }
+
+/* cards */
+.card { flex:0 0 160px; width:160px; border-radius:6px; background:var(--card); overflow:hidden; position:relative; text-align:left;
+  transition:transform .12s; }
+.card .pic { width:100%; height:90px; background:#262626; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.card .pic img { width:100%; height:100%; object-fit:cover; }
+.card .pic img.logoimg { object-fit:contain; padding:10px; }
+.card .pic .ini { font-size:28px; font-weight:700; color:#fff3; }
+.card .nm { font-size:14px; padding:6px 8px 7px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.card .sub { font-size:11px; color:var(--dim); padding:0 8px 7px; margin-top:-4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.card .badge { position:absolute; top:6px; left:6px; }
+.card .star { position:absolute; top:5px; right:7px; color:var(--red); font-size:14px; }
+.card:focus, .card:hover { transform:scale(1.07); box-shadow:0 0 0 3px var(--white); z-index:2; }
+.card.action .pic { background:var(--red); font-size:34px; font-weight:700; }
+
+/* browse */
+#browse { padding:72px 40px 30px; }
+.bhead { display:flex; align-items:baseline; gap:14px; margin-bottom:10px; }
+.bhead h2 { font-size:28px; }
+.count { color:var(--dim); font-size:14px; }
+.search { width:100%; max-width:520px; padding:10px 14px; border-radius:6px; border:2px solid #333; background:var(--panel); color:#fff;
+  font:inherit; font-size:16px; margin-bottom:10px; }
+.search:focus { border-color:var(--white); }
+.chips { display:flex; gap:8px; overflow-x:auto; padding:4px 2px 10px; scrollbar-width:none; }
+.chips::-webkit-scrollbar { display:none; }
+.chip { flex:0 0 auto; padding:5px 12px; border-radius:15px; background:var(--panel); border:1px solid #333; color:var(--grey); font-size:14px; white-space:nowrap; }
+.chip.on { background:var(--red); border-color:var(--red); color:#fff; }
+.chip:focus, .chip:hover { box-shadow:0 0 0 2px var(--white); color:#fff; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:14px 12px; padding-top:6px; }
+.grid .card { width:auto; }
+.empty { color:var(--dim); padding:30px 0; }
+
+/* menu + toast */
+.shade { position:fixed; inset:0; background:#000b; z-index:50; display:flex; align-items:center; justify-content:center; }
+.menu { background:var(--panel); border-radius:8px; min-width:340px; max-width:80%; padding:14px 0; }
+.menu h3 { font-size:20px; padding:4px 22px 12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.menu button { display:block; width:100%; text-align:left; padding:11px 22px; font-size:16px; }
+.menu button:focus, .menu button:hover { background:var(--white); color:#000; }
+#toast { position:fixed; left:50%; bottom:36px; transform:translateX(-50%); background:#222; color:#fff; padding:10px 18px; border-radius:6px;
+  z-index:60; font-size:15px; opacity:0; transition:opacity .2s; pointer-events:none; }
+#toast.on { opacity:1; }
+.status { color:var(--dim); padding:0 40px 12px; font-size:14px; }
+
+@media (max-width:700px) {
+  .bar { padding:10px 14px 18px; flex-wrap:wrap; } .credit { width:100%; margin:4px 0 0; }
+  .hero { height:230px; } .hero .txt { left:16px; width:80%; } .hero h1 { font-size:28px; }
+  .row h2, .status { padding-left:16px; } .strip { padding-left:16px; padding-right:16px; }
+  #browse { padding:110px 16px 24px; } .card { flex-basis:130px; width:130px; } .card .pic { height:74px; }
+  .grid { grid-template-columns:repeat(auto-fill, minmax(120px, 1fr)); }
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="logo">PHANTOM <b>LIVE TV</b></div>
+  <button class="nav f" data-go="search">Search</button>
+  <button class="nav f" data-go="home">Home</button>
+  <button class="nav f" data-go="live">Live TV</button>
+  <button class="nav f" data-go="iptv">IPTV</button>
+  <button class="nav f" data-go="cams">Live Cams</button>
+  <button class="nav f" data-go="multi" id="multiNav">Multi-View</button>
+  <div class="credit">Built by: Aakash Saleem</div>
+</div>
+
+<div id="home">
+  <div class="hero"><img id="heroImg" alt=""><div class="txt">
+    <div class="tags"><span class="pill" id="heroLive">LIVE</span><span id="heroSub"></span></div>
+    <h1 id="heroTitle">Phantom Live TV</h1><p id="heroDesc">Live TV, IPTV and live cams. Hold OK on a channel for more options.</p>
+  </div></div>
+  <div id="rows"></div>
+</div>
+
+<div id="browse" class="hidden">
+  <div class="bhead"><h2 id="bTitle"></h2><span class="count" id="bCount"></span></div>
+  <input class="search f" id="q" type="search" placeholder="Search channels" autocomplete="off">
+  <div class="chips" id="chipsA"></div>
+  <div class="chips" id="chipsB"></div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div id="overlay" class="shade hidden"><div class="menu" id="menu"></div></div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+// Phantom Live TV UI. Runs inside the app (window.app = native bridge) or, for previewing, in any browser.
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const IPTV_ROWS = [["c","PK","Pakistan"],["t","news","News"],["t","sports","Sports"],["t","movies","Movies"],["t","music","Music"],
+  ["t","kids","Kids"],["t","documentary","Documentary"],["t","entertainment","Entertainment"]];
+const ROW_MAX = 24, PAGE = 120;
+const D = { live:null, iptv:null, cams:null, countries:{}, cats:{} };
+let S = { favs:[], multi:[], locked:false, max:6 };
+let view = "home", B = null, hist = [];
+
+// ---------- bridge (native) or preview fallback (browser)
+const native = typeof window.app !== "undefined";
+let cbN = 0;
+function load(kind) {
+  return new Promise(res => {
+    if (native) { const n = "__cb" + (cbN++); window[n] = r => { delete window[n]; res(r); }; app.list(kind, n); return; }
+    preview(kind).then(res, () => res({ items: [] }));
+  });
+}
+function refreshState() { if (native) { try { S = JSON.parse(app.state()); } catch (e) {} } updateMultiNav(); }
+async function preview(kind) { // browser preview only: same files, no YouTube resolving
+  if (kind === "cams") return { items: [] };
+  if (kind === "live") {
+    const t = await (await fetch("live_channels.txt")).text(); let g = "Live TV"; const items = [];
+    for (let l of t.split("\n")) { l = l.trim(); if (!l) continue;
+      if (l[0] === "#") { const x = l.slice(1).trim(); if (x && x.length < 30 && !x.includes(".")) g = x; continue; }
+      const p = l.split("|").map(s => s.trim()); const k = ["Y", p[0], p[1] || p[0], g, "", p[2] || ""].join("|");
+      items.push({ k, id: "Y|" + p[0], n: p[1] || p[0], s: g, img: p[2] || "", live: true }); }
+    return { items };
+  }
+  const j = await (await fetch("iptv.json")).json();
+  const items = j.channels.filter(r => r[5]).map(r => ({ k: ["H", r[5], r[1], "", "", r[4]].join("|"), id: "H|" + r[5], n: r[1], c: r[2], t: r[3],
+    s: (j.countries[r[2]] || r[2]) + "  ·  " + (j.categories[r[3]] || r[3]), img: r[4], live: false }));
+  return { items, countries: j.countries, cats: j.categories };
+}
+
+// ---------- cards and rows
+function card(ch, i, listId) {
+  const isFav = S.favs.includes(ch.id), logo = !/ytimg\.com/.test(ch.img || "");
+  const pic = ch.img ? `<img loading="lazy" class="${logo ? "logoimg" : ""}" src="${esc(ch.img)}" alt="" onerror="this.remove()">` : "";
+  return `<button class="card f" data-l="${listId}" data-i="${i}">
+    <div class="pic"><span class="ini">${esc((ch.n || "?").slice(0, 2).toUpperCase())}</span>${pic}</div>
+    ${ch.live ? '<span class="badge pill">LIVE</span>' : ""}${isFav ? '<span class="star">★</span>' : ""}
+    <div class="nm">${esc(ch.n)}</div>${ch.s ? `<div class="sub">${esc(ch.s)}</div>` : ""}</button>`;
+}
+const LISTS = {}; let listN = 0;
+function reg(list) { const id = "L" + (listN++); LISTS[id] = list; return id; }
+function actionCard(label, sym, act) { return `<button class="card action f" data-act="${act}"><div class="pic">${sym}</div><div class="nm">${esc(label)}</div></button>`; }
+function row(title, list, extra) {
+  if (!list.length && !extra) return "";
+  const id = reg(list);
+  return `<div class="row"><h2>${esc(title)}</h2><div class="strip">${extra && extra.lead || ""}${list.slice(0, ROW_MAX).map((c, i) => card(c, i, id)).join("")}${
+    extra && extra.more ? actionCard("See all", "›", extra.more) : ""}</div></div>`;
+}
+
+function renderHome() {
+  for (const k in LISTS) delete LISTS[k];
+  let h = "";
+  if (S.multi.length) h += row("Multi-View" + (S.locked ? "  ·  locked" : ""), S.multi, { lead: actionCard("Open Multi-View", "▦", "multi") });
+  const known = [].concat(D.live || [], D.cams || [], D.iptv || []);
+  const mine = known.filter(c => S.favs.includes(c.id));
+  if (mine.length) h += row("My List", mine);
+  if (D.live) { const g = {}; D.live.forEach(c => (g[c.s] = g[c.s] || []).push(c)); for (const k in g) h += row("Live TV  ·  " + k, g[k], { more: "live" }); }
+  else h += '<div class="status">Loading live channels…</div>';
+  if (D.cams) { if (D.cams.length) h += row("Live Cams around the world", D.cams, { more: "cams" }); }
+  else h += '<div class="status">Finding live cams…</div>';
+  if (D.iptv) for (const [f, v, name] of IPTV_ROWS) {
+    const l = D.iptv.filter(c => (f === "c" ? c.c : c.t) === v); h += row(name, l, { more: "iptv:" + f + ":" + v }); }
+  const keep = focusKey();
+  $("#rows").innerHTML = h;
+  restoreFocus(keep);
+}
+function focusKey() { const a = document.activeElement; return a && a.classList.contains("f") ? (a.dataset.go || a.dataset.act || (a.querySelector(".nm") || {}).textContent) : null; }
+function restoreFocus(k) {
+  if (!k) return;
+  const el = [...document.querySelectorAll("#" + view + " .f, .bar .f")].find(e => (e.dataset.go || e.dataset.act || (e.querySelector(".nm") || {}).textContent) === k);
+  if (el) el.focus({ preventScroll: true });
+}
+
+// ---------- browse
+function openBrowse(kind, filt, searchFocus) {
+  hist.push(view === "browse" ? { ...B } : null);
+  B = { kind, f: filt ? filt.f : "", v: filt ? filt.v : "", q: "", fav: false, shown: 0 };
+  show("browse"); $("#q").value = ""; drawBrowse(true);
+  if (searchFocus) $("#q").focus(); else first("#browse .chip, #browse .card");
+}
+function src() { return B.kind === "iptv" ? D.iptv : B.kind === "cams" ? D.cams : D.live; }
+function filtered() {
+  const q = B.q.toLowerCase(); let l = src() || [];
+  if (B.fav) l = l.filter(c => S.favs.includes(c.id));
+  if (B.f) l = l.filter(c => (B.f === "c" ? c.c : B.f === "g" ? c.s : c.t) === B.v);
+  if (q) l = l.filter(c => (c.n + " " + c.s).toLowerCase().includes(q));
+  return l;
+}
+function drawBrowse(chips) {
+  const all = src();
+  $("#bTitle").textContent = { iptv: "IPTV", cams: "Live Cams", live: "Live TV" }[B.kind];
+  if (!all) { $("#grid").innerHTML = '<div class="empty">Loading…</div>'; $("#bCount").textContent = ""; return; }
+  if (chips) {
+    const ch = (lab, f, v) => `<button class="chip f${B.f === f && B.v === v ? " on" : ""}" data-chip="${f}:${esc(v)}">${esc(lab)}</button>`;
+    let a = `<button class="chip f${B.fav ? " on" : ""}" data-chip="fav">★ My List</button>` + ch("All", "", "");
+    let b = "";
+    if (B.kind === "iptv") {
+      const cats = {}; all.forEach(c => cats[c.t] = 1);
+      a += Object.keys(cats).sort().map(t => ch(D.cats[t] || t, "t", t)).join("");
+      const cs = {}; all.forEach(c => cs[c.c] = 1);
+      b = ["PK"].concat(Object.keys(cs).filter(c => c !== "PK").sort((x, y) => (D.countries[x] || x).localeCompare(D.countries[y] || y)))
+        .filter(c => cs[c]).map(c => ch(D.countries[c] || c, "c", c)).join("");
+    } else { const g = {}; all.forEach(c => g[c.s] = 1); a += Object.keys(g).map(x => ch(x, "g", x)).join(""); }
+    $("#chipsA").innerHTML = a; $("#chipsB").innerHTML = b; $("#chipsB").classList.toggle("hidden", !b);
+  }
+  const l = filtered(); B.list = l; B.id = reg(l); B.shown = 0;
+  $("#bCount").textContent = l.length + " of " + all.length + " channels";
+  $("#grid").innerHTML = l.length ? "" : '<div class="empty">' + (B.fav ? "Nothing in My List here yet. Hold OK on a channel to add it." : "No channels match.") + "</div>";
+  more();
+}
+function more() {
+  if (!B || B.shown >= B.list.length) return;
+  const end = Math.min(B.list.length, B.shown + PAGE);
+  $("#grid").insertAdjacentHTML("beforeend", B.list.slice(B.shown, end).map((c, i) => card(c, B.shown + i, B.id)).join(""));
+  B.shown = end;
+}
+let qt; $("#q").addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(() => { B.q = $("#q").value.trim(); drawBrowse(false); }, 250); });
+window.addEventListener("scroll", () => { if (view === "browse" && innerHeight + scrollY > document.body.scrollHeight - 600) more(); });
+
+// ---------- views, actions
+function show(v) {
+  view = v; $("#home").classList.toggle("hidden", v !== "home"); $("#browse").classList.toggle("hidden", v !== "browse"); scrollTo(0, 0);
+}
+function go(t) {
+  if (t === "home") { hist = []; show("home"); renderHome(); first("#rows .card"); }
+  else if (t === "multi") { if (!S.multi.length) toast("Multi-View is empty. Hold OK on any channel to add it."); else if (native) app.openMulti(); }
+  else if (t === "search") openBrowse("iptv", null, true);
+  else if (t.startsWith("iptv:")) { const [, f, v] = t.split(":"); openBrowse("iptv", { f, v }); }
+  else openBrowse(t);
+}
+window.goBack = function () {
+  if (!$("#overlay").classList.contains("hidden")) { closeMenu(); return true; }
+  if (view === "browse") {
+    const p = hist.pop();
+    if (p) { B = p; show("browse"); $("#q").value = B.q; drawBrowse(true); first("#browse .card"); }
+    else { show("home"); renderHome(); first("#rows .card"); }
+    return true;
+  }
+  return false;
+};
+function play(listId, i) {
+  const l = LISTS[listId]; if (!l) return;
+  const a = Math.max(0, i - 150), part = l.slice(a, a + 300); // CH+/CH- walk this window of the list
+  if (native) app.play(JSON.stringify(part.map(c => c.k)), i - a); else toast("Playback works in the app: " + l[i].n);
+}
+function activate(el) {
+  if (!el) return;
+  if (el.dataset.go) return go(el.dataset.go);
+  if (el.dataset.act) return go(el.dataset.act);
+  if (el.dataset.chip) {
+    const c = el.dataset.chip;
+    if (c === "fav") B.fav = !B.fav; else { const [f, ...v] = c.split(":"); B.f = f; B.v = v.join(":"); }
+    drawBrowse(true); restoreChip(c); return;
+  }
+  if (el.dataset.l) return play(el.dataset.l, +el.dataset.i);
+  if (el.dataset.m != null) return menuAct(+el.dataset.m);
+}
+function restoreChip(c) { const e = document.querySelector(`[data-chip="${CSS.escape(c)}"]`); if (e) e.focus({ preventScroll: true }); }
+
+// ---------- hold-OK menu
+let MENU = [];
+window.onHold = function () {
+  const el = document.activeElement;
+  if (!el || !el.classList.contains("f")) return;
+  if (el.dataset.act === "multi" || el.dataset.go === "multi") {
+    return openMenu("Multi-View", [[S.locked ? "Unlock Multi-View" : "Lock Multi-View (opens every time the app starts)", () => {
+      if (native) app.setLocked(!S.locked); refreshState(); toast(S.locked ? "Locked: this Multi-View opens at start" : "Unlocked"); renderHome(); }]]);
+  }
+  if (!el.dataset.l) return;
+  const ch = LISTS[el.dataset.l][+el.dataset.i], inMulti = S.multi.some(m => m.id === ch.id), fav = S.favs.includes(ch.id);
+  openMenu(ch.n, [
+    ["Play", () => play(el.dataset.l, +el.dataset.i)],
+    [inMulti ? "Remove from Multi-View" : "Add to Multi-View", () => { toast(native ? app.toggleMulti(ch.k) : "Works in the app"); after(); }],
+    [fav ? "Remove from My List" : "Add to My List", () => { if (native) toast(app.toggleFav(ch.k) ? "Added to My List" : "Removed from My List"); after(); }],
+  ], el);
+};
+function after() { refreshState(); if (view === "home") renderHome(); else { const s = B.shown; drawBrowse(false); while (B.shown < s) more(); } }
+let menuFrom = null;
+function openMenu(title, items, from) {
+  MENU = items; menuFrom = from;
+  $("#menu").innerHTML = `<h3>${esc(title)}</h3>` + items.map((it, i) => `<button class="f" data-m="${i}">${esc(it[0])}</button>`).join("");
+  $("#overlay").classList.remove("hidden"); first("#menu .f");
+}
+function closeMenu() { $("#overlay").classList.add("hidden"); if (menuFrom && document.contains(menuFrom)) menuFrom.focus({ preventScroll: true }); }
+function menuAct(i) { const f = MENU[i] && MENU[i][1]; closeMenu(); if (f) f(); }
+$("#overlay").addEventListener("click", e => { if (e.target.id === "overlay") closeMenu(); });
+
+let tt; function toast(s) { if (!s) return; const t = $("#toast"); t.textContent = s; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2500); }
+
+// ---------- hero follows focus
+document.addEventListener("focusin", e => {
+  const el = e.target;
+  if (view === "browse" && el.dataset.l && +el.dataset.i >= B.shown - 12) more();
+  if (view !== "home" || !el.dataset.l) return;
+  const ch = LISTS[el.dataset.l][+el.dataset.i]; if (!ch) return;
+  const img = $("#heroImg"), logo = !/ytimg\.com/.test(ch.img || "");
+  img.className = logo ? "logoimg" : ""; if (ch.img) img.src = ch.img; else img.removeAttribute("src");
+  $("#heroTitle").textContent = ch.n; $("#heroSub").textContent = ch.s || ""; $("#heroLive").classList.toggle("hidden", !ch.live);
+  $("#heroDesc").textContent = ch.live ? "Live now. Press OK to watch, hold OK for more." : "Press OK to watch, hold OK for more.";
+});
+
+// ---------- TV remote: arrow keys move focus to the nearest item that way; OK on release (holding OK opens the menu)
+function focusables() {
+  const scope = !$("#overlay").classList.contains("hidden") ? "#overlay" : null;
+  return [...document.querySelectorAll(scope ? "#overlay .f" : ".bar .f, #" + view + " .f")].filter(e => e.offsetParent !== null);
+}
+function first(sel) { const e = document.querySelector(sel); if (e) { e.focus({ preventScroll: true }); reveal(e); } else focusables()[0] && focusables()[0].focus(); }
+function reveal(e) { e.scrollIntoView({ block: "nearest", inline: "nearest" }); if (e.closest(".bar")) return;
+  const r = e.getBoundingClientRect(); if (r.top < 90) scrollBy(0, r.top - 110); }
+function move(dir) {
+  const cur = document.activeElement, all = focusables();
+  if (!cur || !all.includes(cur)) { all[0] && all[0].focus(); return; }
+  const a = cur.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2;
+  let best = null, bs = 1e9;
+  for (const e of all) {
+    if (e === cur) continue;
+    const b = e.getBoundingClientRect(), bx = b.left + b.width / 2, by = b.top + b.height / 2;
+    const dx = bx - ax, dy = by - ay;
+    let main, side;
+    if (dir === "L") { if (b.right > a.left + 2) continue; main = -dx; side = Math.abs(dy); }
+    if (dir === "R") { if (b.left < a.right - 2) continue; main = dx; side = Math.abs(dy); }
+    if (dir === "U") { if (b.bottom > a.top + 2) continue; main = -dy; side = Math.abs(dx); }
+    if (dir === "D") { if (b.top < a.bottom - 2) continue; main = dy; side = Math.abs(dx); }
+    // stay in the same row/strip for left-right; up-down prefers the item most in line
+    const s = (dir === "L" || dir === "R") ? main + side * 6 : main + side * 0.6;
+    if (s < bs) { bs = s; best = e; }
+  }
+  if (best) { best.focus({ preventScroll: true }); reveal(best); }
+}
+document.addEventListener("keydown", e => {
+  const k = e.key, inInput = document.activeElement && document.activeElement.tagName === "INPUT";
+  const dir = { ArrowLeft: "L", ArrowRight: "R", ArrowUp: "U", ArrowDown: "D" }[k];
+  if (dir) { if (inInput && (dir === "L" || dir === "R")) return; e.preventDefault(); move(dir); return; }
+  if (k === "Enter" && !inInput) e.preventDefault();
+  if ((k === "Escape" || k === "Backspace") && !inInput && !native) { e.preventDefault(); goBack(); }
+});
+document.addEventListener("keyup", e => { if (e.key === "Enter" && document.activeElement.tagName !== "INPUT") { e.preventDefault(); activate(document.activeElement); } });
+document.addEventListener("click", e => { const el = e.target.closest(".f"); if (el && e.detail > 0) activate(el); });
+document.addEventListener("contextmenu", e => { const el = e.target.closest(".f"); if (el) { e.preventDefault(); el.focus({ preventScroll: true }); onHold(); } });
+
+function updateMultiNav() { $("#multiNav").textContent = "Multi-View (" + S.multi.length + ")" + (S.locked ? " · locked" : ""); }
+window.onResumeApp = function () { refreshState(); if (view === "home") renderHome(); };
+
+// ---------- start
+refreshState(); renderHome(); first("#rows .card, .bar .f");
+const redraw = () => { if (view === "home") renderHome(); else if (B) { drawBrowse(true); } };
+load("live").then(r => { D.live = r.items; redraw(); if (view === "home" && !document.querySelector("#rows .card:focus")) first("#rows .card"); });
+load("iptv").then(r => { D.iptv = r.items; D.countries = r.countries || {}; D.cats = r.cats || {}; redraw(); });
+load("cams").then(r => { D.cams = r.items; redraw(); });
+</script>
+</body>
+</html>

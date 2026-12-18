@@ -1,0 +1,44 @@
+# Live TV channels, in channel order (CH+ goes down this list). One channel per line: @handle | Display name | logo URL (name, logo optional)
+# https://www.youtube.com/@handle, https://www.youtube.com/channel/UC..., or just @handle.
+# A "# Group" line starts a row on the home screen; other # lines are ignored. Rebuild and install after changing it.
+# Channels that aren't streaming show "Offline" and CH+/CH- skip them.
+
+# Pakistan
+@geonews | Geo News | https://yt3.googleusercontent.com/ba1XSUznVGirkC7dP-iDCf3EcL8uUjDea3-4wxkqdyWGUlCVwLXotwRNdjQBRYg7VQ4dIEI7=s240-c-k-c0x00ffffff-no-rj
+@ArynewsTvofficial | ARY News | https://yt3.googleusercontent.com/aFll6hZv30m0y0jJbjNYLlyuzYtOPQ7ctxXD7XW2ND8tmEhV8yHrHo8PSFcmb5LlrazeRJLd1A=s240-c-k-c0x00ffffff-no-rj
+@Samaatv | SAMAA TV | https://yt3.googleusercontent.com/tTXEQKei5Aknpq66juIUMMOGsU9iGNzMcWyeYau6bnxMLxN_i7THGsFS1AtQ09OARSklaMZ6_w=s240-c-k-c0x00ffffff-no-rj
+@DunyanewsOfficial | Dunya News | https://yt3.googleusercontent.com/EmB54Qk4In8FzGBiKsAdJgBUiFEA0okL9CsRd6VV7BmBQMEQldJeD6gPiQMlsnTXOfJhBhN9RQ=s240-c-k-c0x00ffffff-no-rj
+@ExpressNewspkofficial | Express News | https://yt3.googleusercontent.com/k-jivmg9360iSkUzKNQ_BTIXiQvvz2SfV26vOD4X6xQ93JnPqh9u5ouW5cHZerQZ1c0lTxLu3g=s240-c-k-c0x00ffffff-no-rj
+@92newshdTv | 92 News HD | https://yt3.googleusercontent.com/hSTolMeWLzOEL4imZHpmbp_nVqpGU-sFh6k3G0GvPG2Hj7cLGEfNAmbtnwgnatptpHMlXD-7=s240-c-k-c0x00ffffff-no-rj
+@BOLNewsofficial | BOL News | https://yt3.googleusercontent.com/DNI1AzS-X2lr10Dx3AGQZdC8iGjN74PHg9FZ0_1mfeoNoUyaZRvD1Pu95pKO-zvQw0eqHlq2WoU=s240-c-k-c0x00ffffff-no-rj
+@gnnhdofficial | GNN | https://yt3.googleusercontent.com/ehEWKNzXNBLXpFaS7qxZJUQ0jLodEMjDuPExRrk1vBUwKPglvxmwbZmpdhlTmsouI5jCGXN9OnE=s240-c-k-c0x00ffffff-no-rj
+@HUMNewsPakistan | HUM News | https://yt3.googleusercontent.com/-fU36Wb-OG08ZHxSmjelBIqnu_LD_zVTrGtMrRibHpNtiMWvu1SFeAU4NIMwkrPdyrLYJPmH4Q=s240-c-k-c0x00ffffff-no-rj
+@aajtvofficial | Aaj News | https://yt3.googleusercontent.com/7ceWstIx_9L12Q2pwPQWS4-1eIHGxjfzH1cXMIS_bgHtqRYL0yfjERcSU9aCKbYv3CsewJ4v=s240-c-k-c0x00ffffff-no-rj
+@dawnnewspakistan | DawnNews | https://yt3.googleusercontent.com/68a9f3o813BKheJgbuzHk0j5x5PUWXlEzYMDY7vYrZTM7DHQfXk8JBfsqlSV5-KFcMOgps9PmxU=s240-c-k-c0x00ffffff-no-rj
+@24NewsHD | 24 News HD | https://yt3.googleusercontent.com/jh0d2yGqPLAifpxtp-EWtt1fHYFCp3jfDsOCrGPl6S4NiBon8FF1DaX-sBNAbnIEXsb3DTdo=s240-c-k-c0x00ffffff-no-rj
+@PTVNewsOfficial | PTV News | https://yt3.googleusercontent.com/nnqueGOaGSP81pIgfClenqnT2fGNiQH0pgX35GVqWFeO-YLk3dUPWhaAdaHN0w0IXosHxrPM=s240-c-k-c0x00ffffff-no-rj
+@City42Lahore | City 42 | https://yt3.googleusercontent.com/VmDPNdCbi7RGQrI51ZTkWMaWe43CnJsXvYBdQfYA-4E1I-inDJEbEMgubDRr8V05PcBIC9Be=s240-c-k-c0x00ffffff-no-rj
+@PublicNewsPK | Public News | https://yt3.googleusercontent.com/I0rRWnohHx4TSJgLIfUOUU_yl2QrodBoRyvaTFovwi3v54AhKzya9_CdFw5fvA-mEfn6UHim=s240-c-k-c0x00ffffff-no-rj
+@GTVNewsHD | GTV NETWORK HD | https://yt3.googleusercontent.com/gh3liruI0qYF-_gexCLRt_ru8npmNJTo6qSyPqKymDE6HUVGU1Gsd2krI5_-RUHZKEviXn8khA=s240-c-k-c0x00ffffff-no-rj
+@NeoNewsHD | Neo News | https://yt3.googleusercontent.com/9HKKcRlPHano5cBdPeA2dbZS4JgbPL1Z46J3_1kaHtH-iQfMu7IBbRSo-Y2U7ebehd7-XssL=s240-c-k-c0x00ffffff-no-rj
+@AbbtakkNewsOfficial | Abbtakk News | https://yt3.googleusercontent.com/hJDi-qmUneGkuwBUGSBSpRprOZkWl1Gw9PVGZ4w6fC7CeRSBm9yvw62PVZjsNMyeMJodZ8-o=s240-c-k-c0x00ffffff-no-rj
+
+# International
+@aljazeeraenglish | Al Jazeera English | https://yt3.googleusercontent.com/XsTga3Nsfc1E6ZgC6HfHfzTG_3zhuZleOnsKxSK2aILMjwkkIm-0vdALFaU-yt0Lw07iLtbSifk=s240-c-k-c0x00ffffff-no-rj
+@aljazeera | AlJazeera Arabic  قناة الجزيرة | https://yt3.googleusercontent.com/76leFi_fmRjs0-azxyhbTCBryfo_WfYg7nlItMPBGM9ZTOUxWCli0F3_y4QYR24ec_KfcO_V7aw=s240-c-k-c0x00ffffff-no-rj
+@trtworld | TRT World | https://yt3.googleusercontent.com/luLQWmGFG4iDC1U_2JlzZ1mquci_sUdfZfFl4eWgBkDpW6tvZT0MEA4c4JebJdi9hCo518q1=s240-c-k-c0x00ffffff-no-rj
+@BBCNews | BBC News | https://yt3.googleusercontent.com/v4JamQ9B-PUiJHjmZQs9UwTaoLQW8vijJMMpV5QvA2wHQ6iwWM8Q1s6O4jgTl0dtDigVWAi7SA=s240-c-k-c0x00ffffff-no-rj
+@SkyNews | Sky News | https://yt3.googleusercontent.com/dGnkztdrLtXRlzkdqReeL-NES2761xxmNVcJhGKqFpR0vQBoP9XaxnXF95FDpwrjyFr2iJvV8Es=s240-c-k-c0x00ffffff-no-rj
+@France24_en | FRANCE 24 English | https://yt3.googleusercontent.com/ytc/AIdro_n_QTJ5-GLGnftQFkb7Kp36W2eBH3H-7ZqTQxzFkkqGrIE=s240-c-k-c0x00ffffff-no-rj
+@dwnews | DW News | https://yt3.googleusercontent.com/NSOdTQTWlqMy8O_j32dx-ftfTCHMOt04Hm7KZ4pfAK6-eQzQSZMWvvss90kG8KQfJ7iNP3phyA=s240-c-k-c0x00ffffff-no-rj
+@channelnewsasia | CNA | https://yt3.googleusercontent.com/-rE0W1GTFDHNy9pd2pkbItVQM6Jcp_hWwD4pUURoArQ2TvZ1TFernWqXFGJXKIYTN5IQtnxkUA=s240-c-k-c0x00ffffff-no-rj
+@markets | Bloomberg Television | https://yt3.googleusercontent.com/4-w44catDebzaDSUWgereql0G5_z5o7VpJXuIYL_eZ3H1vXy0lTmrole9V500jTUXCnQPZ5CuKQ=s240-c-k-c0x00ffffff-no-rj
+@euronews | euronews | https://yt3.googleusercontent.com/8MyE7rxMBfLZOpYkJVJFm1C8I9jxbceBbOJS9OhrepZMVGxGV-OEJU-UdLOew_qR_l-knETWeu4=s240-c-k-c0x00ffffff-no-rj
+@cgtn | CGTN | https://yt3.googleusercontent.com/ZswtbrleL4K7ameGvmiWb-FTsBCPpWf9Awwt6rUTQtbKe-sf1MbdvxtCGAqcdp7rksGs0oi1=s240-c-k-c0x00ffffff-no-rj
+@AlArabiya | AlArabiya العربية | https://yt3.googleusercontent.com/GoZXY6BOD_V0vV3ok3fAzIbNMx3og4z2Jd2Up0BnocvBn35rMB4NG3vMOdzOpQ4-HFBUfDQ-JQ=s240-c-k-c0x00ffffff-no-rj
+@SkyNewsArabia | سكاي نيوز عربية | https://yt3.googleusercontent.com/C_tTYi9T3TlVewh6A5Yon_NOd3XxSjAduqRCqhaUcHkNGt67zyD0Cb6jJePYZTUMw-0VQt9TCA=s240-c-k-c0x00ffffff-no-rj
+@ABCNews | ABC News | https://yt3.googleusercontent.com/GJ8V0NX6NddGh9bf4zED4tsjPjjBK2hdp5FWHMy09pV7sdSkkE3yEhCRSch4waEb9ZavyUrWfw=s240-c-k-c0x00ffffff-no-rj
+@NBCNews | NBC News | https://yt3.googleusercontent.com/PJj5jtuEOi5UmkFy4IBonj5WcabNcnJAIJe-jZMd1ArwIuVyQxFH_2zryBHwvfv6mJujwRpWDCM=s240-c-k-c0x00ffffff-no-rj
+@CBSNews | CBS News | https://yt3.googleusercontent.com/ytc/AIdro_niBFv49gSx4rr1afMZU_Pv7SeuPKO2SMHvv0Ar7OKxM4o=s240-c-k-c0x00ffffff-no-rj
+@livenowfox | LiveNOW from FOX | https://yt3.googleusercontent.com/AqzY5ePezRAQ2136-TbM_88d43JfIovkzztge92WKQ4K_ISfJMFA9yuX0Nw87DLWms4W9r2c3Q=s240-c-k-c0x00ffffff-no-rj
+@NHKWORLDJAPAN | NHK WORLD-JAPAN | https://yt3.googleusercontent.com/ytc/AIdro_m9YDtPWqgZW91_-QTdsVWLbnR0ZQ1BaHX38ZcSRVGnfd0=s240-c-k-c0x00ffffff-no-rj
