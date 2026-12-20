@@ -5,116 +5,129 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phantom Live TV</title>
 <style>
-:root { --bg:#000; --red:#E50914; --card:#1c1c1c; --panel:#141414; --white:#fff; --grey:#b3b3b3; --dim:#6d6d6d; }
+:root { --bg:#0a0707; --red:#e50914; --red2:#b20710; --panel:#ffffff0b; --line:#ffffff1a; --white:#fff4f4; --grey:#c9b8b8; --dim:#a08b8b; }
 * { box-sizing:border-box; margin:0; padding:0; }
-html, body { background:var(--bg); color:var(--white); font-family:"Roboto Condensed","sans-serif-condensed","Arial Narrow",sans-serif; overflow-x:hidden; }
-body { font-size:15px; -webkit-tap-highlight-color:transparent; }
+html, body { background:var(--bg); color:var(--white); font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; overflow-x:hidden; }
+body { font-size:15px; -webkit-tap-highlight-color:transparent; min-height:100vh;
+  background:radial-gradient(ellipse at 15% -15%, #b91c1c44, transparent 55%) fixed, var(--bg); }
 button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
 .f { outline:none; }
 .hidden { display:none !important; }
+.ic { width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none; }
 
 /* top bar */
-.bar { position:fixed; top:0; left:0; right:0; z-index:20; display:flex; align-items:center; gap:6px; padding:14px 40px 26px;
-  background:linear-gradient(#000d, #0000); }
-.logo { font-weight:700; font-size:22px; letter-spacing:.5px; margin-right:18px; white-space:nowrap; }
+.bar { position:fixed; top:0; left:0; right:0; z-index:20; display:flex; align-items:center; gap:6px; padding:18px 48px 14px;
+  background:linear-gradient(var(--bg) 60%, #0a070700); }
+.logo { display:flex; align-items:center; gap:10px; font-weight:700; font-size:20px; letter-spacing:.5px; margin-right:22px; white-space:nowrap; }
+.logo .mk { width:36px; height:36px; border-radius:10px; background:linear-gradient(180deg,var(--red),var(--red2)); display:flex; align-items:center; justify-content:center; }
+.logo .mk svg { width:16px; height:16px; fill:#fff; }
 .logo b { color:var(--red); }
-.nav { padding:6px 12px; border-radius:16px; font-size:15px; color:var(--grey); white-space:nowrap; }
-.nav:focus, .nav:hover { background:var(--white); color:#000; }
-.navs { display:flex; gap:6px; }
-.credit { margin-left:auto; font-size:12px; color:var(--dim); white-space:nowrap; }
+.nav { padding:7px 14px; border-radius:18px; font-size:15px; color:var(--grey); white-space:nowrap; }
+.nav:focus, .nav:hover { background:var(--red); color:#fff; }
+.navs { display:flex; gap:4px; }
+body.athome .navs { display:none; }
+.side { margin-left:auto; text-align:right; white-space:nowrap; }
+.clock { font-size:20px; font-weight:300; }
+.credit { font-size:12px; color:var(--dim); }
 
-/* hero */
-.hero { position:relative; height:300px; overflow:hidden; }
-.hero img { position:absolute; right:0; top:0; width:64%; height:100%; object-fit:cover; opacity:.85; }
-.hero img.logoimg { object-fit:contain; padding:60px 80px 40px; opacity:.9; }
-.hero::before { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(90deg, #000 30%, #000d 45%, #0000 75%); }
-.hero::after { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(#0000 55%, #000); }
-.hero .txt { position:absolute; left:40px; bottom:18px; width:55%; z-index:2; }
-.tags { display:flex; align-items:center; gap:10px; color:var(--grey); font-size:15px; }
-.pill { background:var(--red); color:#fff; font-weight:700; font-size:12px; padding:2px 7px; border-radius:3px; letter-spacing:.5px; }
-.hero h1 { font-size:40px; line-height:1.05; margin:10px 0 8px; text-shadow:0 2px 12px #0009;
-  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-.hero p { color:var(--grey); font-size:15px; }
+/* home: section tiles */
+#home { padding-top:84px; }
+.cats { display:grid; grid-template-columns:repeat(6, 1fr); gap:16px; padding:8px 48px 6px; }
+.cat { height:104px; border-radius:16px; background:var(--panel); border:1px solid var(--line); display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:10px; font-size:16px; transition:transform .12s; }
+.cat .ic { width:32px; height:32px; color:var(--red); }
+.cat:focus, .cat:hover { background:linear-gradient(180deg,var(--red),var(--red2)); border-color:transparent; font-weight:700; transform:scale(1.06);
+  box-shadow:0 14px 34px #e5091455; }
+.cat:focus .ic, .cat:hover .ic { color:#fff; }
+.pill { background:var(--red); color:#fff; font-weight:700; font-size:10px; padding:2px 7px; border-radius:4px; letter-spacing:.6px; }
 
 /* rows */
-.row { margin:4px 0 14px; }
-.row h2 { font-size:19px; font-weight:700; padding:0 40px 8px; }
-.strip { display:flex; gap:10px; overflow-x:auto; padding:6px 40px 10px; scrollbar-width:none; }
+.row { margin:18px 0 0; }
+.row h2 { font-size:17px; font-weight:600; padding:0 48px 6px; display:flex; align-items:center; gap:12px; }
+.row h2::after { content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--line),transparent); }
+.strip { display:flex; gap:14px; overflow-x:auto; padding:10px 48px 8px; scrollbar-width:none; }
 .strip::-webkit-scrollbar { display:none; }
 
-/* cards */
-.card { flex:0 0 160px; width:160px; border-radius:6px; background:var(--card); overflow:hidden; position:relative; text-align:left;
-  transition:transform .12s; }
-.card .pic { width:100%; height:90px; background:#262626; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+/* cards: every logo on the same round white badge */
+.card { flex:0 0 128px; width:128px; text-align:center; position:relative; }
+.card .pic { width:112px; height:112px; margin:0 auto; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center;
+  overflow:hidden; box-shadow:0 0 0 3px #ffffff14; transition:transform .12s, box-shadow .12s; }
 .card .pic img { width:100%; height:100%; object-fit:cover; }
-.card .pic img.logoimg { object-fit:contain; padding:10px; }
-.card .pic .ini { font-size:28px; font-weight:700; color:#fff3; }
-.card .nm { font-size:14px; padding:6px 8px 7px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.card .sub { font-size:11px; color:var(--dim); padding:0 8px 7px; margin-top:-4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.card .badge { position:absolute; top:6px; left:6px; }
-.card .star { position:absolute; top:5px; right:7px; color:var(--red); font-size:14px; }
-.card:focus, .card:hover { transform:scale(1.07); box-shadow:0 0 0 3px var(--white); z-index:2; }
-.card.action .pic { background:var(--red); font-size:34px; font-weight:700; }
+.card .pic img.logoimg { object-fit:contain; padding:22px; }
+.card .pic { position:relative; }
+.card .pic .ini { position:absolute; font-size:30px; font-weight:700; color:#0004; }
+.card .nm { font-size:13px; margin-top:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.card .sub { font-size:11px; color:var(--dim); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.card .badge { display:inline-block; margin-top:5px; }
+.card .star { position:absolute; top:0; right:8px; color:var(--red); font-size:16px; text-shadow:0 0 3px #000; }
+.card:focus .pic, .card:hover .pic { box-shadow:0 0 0 4px var(--red), 0 0 28px #e5091455; transform:scale(1.08); }
+.card:focus .nm { font-weight:700; }
+.card.action .pic { background:linear-gradient(180deg,var(--red),var(--red2)); color:#fff; font-size:36px; font-weight:300; }
 
 /* browse */
-#browse { padding:72px 40px 30px; }
-.bhead { display:flex; align-items:baseline; gap:14px; margin-bottom:10px; }
-.bhead h2 { font-size:28px; }
+#browse { padding:84px 48px 30px; }
+.bhead { display:flex; align-items:baseline; gap:14px; margin-bottom:12px; }
+.bhead h2 { font-size:28px; font-weight:700; }
 .count { color:var(--dim); font-size:14px; }
-.search { width:100%; max-width:520px; padding:10px 14px; border-radius:6px; border:2px solid #333; background:var(--panel); color:#fff;
-  font:inherit; font-size:16px; margin-bottom:10px; }
-.search:focus { border-color:var(--white); }
+.search { width:100%; max-width:520px; padding:11px 16px; border-radius:12px; border:1px solid var(--line); background:var(--panel); color:#fff;
+  font:inherit; font-size:16px; margin-bottom:12px; }
+.search:focus { border-color:var(--red); box-shadow:0 0 0 2px var(--red); }
 .chips { display:flex; gap:8px; overflow-x:auto; padding:4px 2px 10px; scrollbar-width:none; }
 .chips::-webkit-scrollbar { display:none; }
-.chip { flex:0 0 auto; padding:5px 12px; border-radius:15px; background:var(--panel); border:1px solid #333; color:var(--grey); font-size:14px; white-space:nowrap; }
+.chip { flex:0 0 auto; padding:6px 14px; border-radius:16px; background:var(--panel); border:1px solid var(--line); color:var(--grey); font-size:14px; white-space:nowrap; }
 .chip.on { background:var(--red); border-color:var(--red); color:#fff; }
 .chip:focus, .chip:hover { box-shadow:0 0 0 2px var(--white); color:#fff; }
-.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:14px 12px; padding-top:6px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(136px, 1fr)); gap:20px 10px; padding-top:10px; }
 .grid .card { width:auto; }
 .empty { color:var(--dim); padding:30px 0; }
 
 /* menu + toast */
-.shade { position:fixed; inset:0; background:#000b; z-index:50; display:flex; align-items:center; justify-content:center; }
-.menu { background:var(--panel); border-radius:8px; min-width:340px; max-width:80%; padding:14px 0; }
-.menu h3 { font-size:20px; padding:4px 22px 12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.menu button { display:block; width:100%; text-align:left; padding:11px 22px; font-size:16px; }
-.menu button:focus, .menu button:hover { background:var(--white); color:#000; }
-#toast { position:fixed; left:50%; bottom:36px; transform:translateX(-50%); background:#222; color:#fff; padding:10px 18px; border-radius:6px;
+.shade { position:fixed; inset:0; background:#000c; z-index:50; display:flex; align-items:center; justify-content:center; }
+.menu { background:#171111; border:1px solid var(--line); border-radius:14px; min-width:360px; max-width:80%; padding:14px 0; }
+.menu h3 { font-size:20px; padding:4px 24px 12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.menu button { display:block; width:calc(100% - 20px); margin:0 10px; border-radius:8px; text-align:left; padding:11px 14px; font-size:16px; }
+.menu button:focus, .menu button:hover { background:var(--red); color:#fff; }
+#toast { position:fixed; left:50%; bottom:36px; transform:translateX(-50%); background:#221818; border:1px solid var(--line); color:#fff; padding:10px 18px; border-radius:10px;
   z-index:60; font-size:15px; opacity:0; transition:opacity .2s; pointer-events:none; }
 #toast.on { opacity:1; }
-.status { color:var(--dim); padding:0 40px 12px; font-size:14px; }
+.status { color:var(--dim); padding:10px 48px 0; font-size:14px; }
 
 @media (max-width:700px) {
   /* phone: logo + credit on one line, the menu scrolls sideways below; the bar stays above the page instead of over it */
-  .bar { position:sticky; background:#000; padding:10px 0 8px 14px; flex-wrap:wrap; row-gap:6px; }
-  .logo { font-size:18px; } .credit { padding-right:14px; }
+  .bar { position:sticky; background:var(--bg); padding:10px 0 8px 14px; flex-wrap:wrap; row-gap:6px; }
+  .logo { font-size:17px; } .logo .mk { width:30px; height:30px; } .side { padding-right:14px; } .clock { font-size:15px; }
   .navs { order:3; width:100%; overflow-x:auto; scrollbar-width:none; padding-right:14px; } .navs::-webkit-scrollbar { display:none; }
-  .hero { height:230px; } .hero .txt { left:16px; width:80%; } .hero h1 { font-size:28px; }
-  .row h2, .status { padding-left:16px; } .strip { padding-left:16px; padding-right:16px; }
-  #browse { padding:12px 16px 24px; } .card { flex-basis:130px; width:130px; } .card .pic { height:74px; }
-  .grid { grid-template-columns:repeat(auto-fill, minmax(120px, 1fr)); }
+  #home { padding-top:4px; } .cats { grid-template-columns:repeat(3, 1fr); gap:10px; padding:8px 14px; } .cat { height:84px; font-size:14px; }
+  .row h2, .status { padding-left:14px; padding-right:14px; } .strip { padding-left:14px; padding-right:14px; gap:8px; }
+  #browse { padding:12px 14px 24px; } .card { flex-basis:96px; width:96px; } .card .pic { width:84px; height:84px; } .card .pic img.logoimg { padding:16px; }
+  .grid { grid-template-columns:repeat(auto-fill, minmax(96px, 1fr)); }
 }
 </style>
 </head>
-<body>
+<body class="athome">
 <div class="bar">
-  <div class="logo">PHANTOM <b>LIVE TV</b></div>
+  <div class="logo"><span class="mk"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>PHANTOM <b>LIVE TV</b></div>
   <div class="navs">
-  <button class="nav f" data-go="search">Search</button>
   <button class="nav f" data-go="home">Home</button>
   <button class="nav f" data-go="live">Live TV</button>
   <button class="nav f" data-go="iptv">IPTV</button>
   <button class="nav f" data-go="cams">Live Cams</button>
-  <button class="nav f" data-go="multi" id="multiNav">Multi-View</button>
+  <button class="nav f" data-go="mine">My List</button>
+  <button class="nav f" data-go="search">Search</button>
   </div>
-  <div class="credit">Built by: Aakash Saleem</div>
+  <div class="side"><div class="clock" id="clock"></div><div class="credit">Built by: Aakash Saleem</div></div>
 </div>
 
 <div id="home">
-  <div class="hero"><img id="heroImg" alt=""><div class="txt">
-    <div class="tags"><span class="pill" id="heroLive">LIVE</span><span id="heroSub"></span></div>
-    <h1 id="heroTitle">Phantom Live TV</h1><p id="heroDesc">Live TV, IPTV and live cams. Hold OK on a channel for more options.</p>
-  </div></div>
+  <div class="cats" id="cats">
+    <button class="cat f" data-go="live"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Live TV</button>
+    <button class="cat f" data-go="iptv"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>IPTV</button>
+    <button class="cat f" data-go="cams"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3"/></svg>Live Cams</button>
+    <button class="cat f" data-go="multi"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg><span id="multiNav">Multi-View</span></button>
+    <button class="cat f" data-go="mine"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>My List</button>
+    <button class="cat f" data-go="search"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</button>
+  </div>
+  <div class="hidden"><img id="heroImg" alt=""><span id="heroLive"></span><span id="heroSub"></span><span id="heroTitle"></span><span id="heroDesc"></span></div>
   <div id="rows"></div>
 </div>
 
@@ -205,7 +218,7 @@ function renderHome() {
   restoreFocus(keep);
 }
 // Same item after a redraw: nav button, action card, or channel (by id + row title, as a channel can sit in several rows).
-const fkey = e => e.dataset.go ? "go:" + e.dataset.go : e.dataset.act ? "act:" + e.dataset.act
+const fkey = e => e.classList.contains("cat") ? "cat:" + e.dataset.go : e.dataset.go ? "go:" + e.dataset.go : e.dataset.act ? "act:" + e.dataset.act
   : e.dataset.l ? "ch:" + (LISTS[e.dataset.l] && LISTS[e.dataset.l][+e.dataset.i] || {}).id + "@" + ((e.closest(".row") || {}).firstChild || {}).textContent : null;
 function focusKey() { const a = document.activeElement; return a && a.classList.contains("f") ? fkey(a) : null; }
 function restoreFocus(k) {
@@ -221,7 +234,10 @@ function openBrowse(kind, filt, searchFocus) {
   show("browse"); $("#q").value = ""; drawBrowse(true);
   if (searchFocus) { $("#q").focus(); typeSearch(); } else first("#browse .chip, #browse .card");
 }
-function src() { return B.kind === "iptv" ? D.iptv : B.kind === "cams" ? D.cams : D.live; }
+function src() {
+  if (B.kind === "mine") { const all = [].concat(D.live || [], D.cams || [], D.iptv || []); return all.filter(c => S.favs.includes(c.id)); }
+  return B.kind === "iptv" ? D.iptv : B.kind === "cams" ? D.cams : D.live;
+}
 function filtered() {
   const q = B.q.toLowerCase(); let l = src() || [];
   if (B.fav) l = l.filter(c => S.favs.includes(c.id));
@@ -231,7 +247,7 @@ function filtered() {
 }
 function drawBrowse(chips) {
   const all = src();
-  $("#bTitle").textContent = { iptv: "IPTV", cams: "Live Cams", live: "Live TV" }[B.kind];
+  $("#bTitle").textContent = { iptv: "IPTV", cams: "Live Cams", live: "Live TV", mine: "My List" }[B.kind];
   if (!all) { $("#grid").innerHTML = '<div class="empty">Loading…</div>'; $("#bCount").textContent = ""; return; }
   if (chips) {
     const ch = (lab, f, v) => `<button class="chip f${B.f === f && B.v === v ? " on" : ""}" data-chip="${f}:${esc(v)}">${esc(lab)}</button>`;
@@ -262,10 +278,10 @@ window.addEventListener("scroll", () => { if (view === "browse" && innerHeight +
 
 // ---------- views, actions
 function show(v) {
-  view = v; $("#home").classList.toggle("hidden", v !== "home"); $("#browse").classList.toggle("hidden", v !== "browse"); scrollTo(0, 0);
+  view = v; document.body.classList.toggle("athome", v === "home"); $("#home").classList.toggle("hidden", v !== "home"); $("#browse").classList.toggle("hidden", v !== "browse"); scrollTo(0, 0);
 }
 function go(t) {
-  if (t === "home") { hist = []; show("home"); renderHome(); first("#rows .card"); }
+  if (t === "home") { hist = []; show("home"); renderHome(); first("#cats .f"); }
   else if (t === "multi") { if (!S.multi.length) toast("Multi-View is empty. Hold OK on any channel to add it."); else if (native) app.openMulti(); }
   else if (t === "search") openBrowse("iptv", null, true);
   else if (t.startsWith("iptv:")) { const [, f, v] = t.split(":"); openBrowse("iptv", { f, v }); }
@@ -276,7 +292,7 @@ window.goBack = function () {
   if (view === "browse") {
     const p = hist.pop();
     if (p) { B = p; show("browse"); $("#q").value = B.q; drawBrowse(true); first("#browse .card"); }
-    else { show("home"); renderHome(); first("#rows .card"); }
+    else { show("home"); renderHome(); first("#cats .f"); }
     return true;
   }
   return false;
@@ -397,9 +413,10 @@ function updateMultiNav() { $("#multiNav").textContent = "Multi-View (" + S.mult
 window.onResumeApp = function () { refreshState(); if (view === "home") renderHome(); };
 
 // ---------- start
-refreshState(); renderHome(); first("#rows .card, .bar .f");
+refreshState(); renderHome(); first("#cats .f");
+const tick = () => { $("#clock").textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }; tick(); setInterval(tick, 15000);
 const redraw = () => { if (view === "home") renderHome(); else if (B) { drawBrowse(true); } };
-load("live").then(r => { D.live = r.items; redraw(); if (view === "home" && !document.querySelector("#rows .card:focus")) first("#rows .card"); });
+load("live").then(r => { D.live = r.items; redraw(); if (view === "home" && !(document.activeElement && document.activeElement.classList.contains("f"))) first("#cats .f"); });
 load("iptv").then(r => { D.iptv = r.items; D.countries = r.countries || {}; D.cats = r.cats || {}; redraw(); });
 load("cams").then(r => { D.cams = r.items; redraw(); });
 </script>
