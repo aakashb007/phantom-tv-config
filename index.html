@@ -379,7 +379,8 @@ document.addEventListener("keydown", e => {
   if ((k === "Escape" || k === "Backspace") && !inInput && !native) { e.preventDefault(); goBack(); }
 });
 const q = $("#q");
-function typeSearch() { q.readOnly = false; q.focus(); if (native && app.showKeyboard) app.showKeyboard(); }
+function typeSearch() { if (native && app.askSearch) { q.focus({ preventScroll: true }); app.askSearch(q.value); return; } q.readOnly = false; q.focus(); }
+window.setSearch = t => { q.value = t; B.q = t.trim(); drawBrowse(false); q.focus({ preventScroll: true }); };
 q.addEventListener("blur", () => { q.readOnly = true; });
 q.addEventListener("keydown", e => { if (e.key === "Enter" && !q.readOnly) { e.preventDefault(); q.blur(); q.focus({ preventScroll: true }); } });
 q.addEventListener("pointerdown", () => { if (q.readOnly) q.readOnly = false; });
