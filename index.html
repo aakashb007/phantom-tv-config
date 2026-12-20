@@ -53,6 +53,7 @@ body.athome .navs { display:none; }
 .card .pic { width:112px; height:112px; margin:0 auto; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center;
   overflow:hidden; box-shadow:0 0 0 3px #ffffff14; transition:transform .12s, box-shadow .12s; }
 .card .pic img { width:100%; height:100%; object-fit:cover; }
+.card .pic img:not(.logoimg) { transform:scale(1.34); } /* YouTube thumbnails carry black bars top and bottom */
 .card .pic img.logoimg { object-fit:contain; padding:22px; }
 .card .pic { position:relative; }
 .card .pic .ini { position:absolute; font-size:30px; font-weight:700; color:#0004; }
