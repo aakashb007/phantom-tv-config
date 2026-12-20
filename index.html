@@ -20,6 +20,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .logo b { color:var(--red); }
 .nav { padding:6px 12px; border-radius:16px; font-size:15px; color:var(--grey); white-space:nowrap; }
 .nav:focus, .nav:hover { background:var(--white); color:#000; }
+.navs { display:flex; gap:6px; }
 .credit { margin-left:auto; font-size:12px; color:var(--dim); white-space:nowrap; }
 
 /* hero */
@@ -84,10 +85,13 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .status { color:var(--dim); padding:0 40px 12px; font-size:14px; }
 
 @media (max-width:700px) {
-  .bar { padding:10px 14px 18px; flex-wrap:wrap; } .credit { width:100%; margin:4px 0 0; }
+  /* phone: logo + credit on one line, the menu scrolls sideways below; the bar stays above the page instead of over it */
+  .bar { position:sticky; background:#000; padding:10px 0 8px 14px; flex-wrap:wrap; row-gap:6px; }
+  .logo { font-size:18px; } .credit { padding-right:14px; }
+  .navs { order:3; width:100%; overflow-x:auto; scrollbar-width:none; padding-right:14px; } .navs::-webkit-scrollbar { display:none; }
   .hero { height:230px; } .hero .txt { left:16px; width:80%; } .hero h1 { font-size:28px; }
   .row h2, .status { padding-left:16px; } .strip { padding-left:16px; padding-right:16px; }
-  #browse { padding:110px 16px 24px; } .card { flex-basis:130px; width:130px; } .card .pic { height:74px; }
+  #browse { padding:12px 16px 24px; } .card { flex-basis:130px; width:130px; } .card .pic { height:74px; }
   .grid { grid-template-columns:repeat(auto-fill, minmax(120px, 1fr)); }
 }
 </style>
@@ -95,12 +99,14 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 <body>
 <div class="bar">
   <div class="logo">PHANTOM <b>LIVE TV</b></div>
+  <div class="navs">
   <button class="nav f" data-go="search">Search</button>
   <button class="nav f" data-go="home">Home</button>
   <button class="nav f" data-go="live">Live TV</button>
   <button class="nav f" data-go="iptv">IPTV</button>
   <button class="nav f" data-go="cams">Live Cams</button>
   <button class="nav f" data-go="multi" id="multiNav">Multi-View</button>
+  </div>
   <div class="credit">Built by: Aakash Saleem</div>
 </div>
 
@@ -114,7 +120,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 
 <div id="browse" class="hidden">
   <div class="bhead"><h2 id="bTitle"></h2><span class="count" id="bCount"></span></div>
-  <input class="search f" id="q" type="search" placeholder="Search channels" autocomplete="off">
+  <input class="search f" id="q" type="search" placeholder="Search channels (press OK to type)" autocomplete="off" readonly>
   <div class="chips" id="chipsA"></div>
   <div class="chips" id="chipsB"></div>
   <div class="grid" id="grid"></div>
@@ -131,6 +137,7 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;
 const IPTV_ROWS = [["c","PK","Pakistan"],["t","news","News"],["t","sports","Sports"],["t","movies","Movies"],["t","music","Music"],
   ["t","kids","Kids"],["t","documentary","Documentary"],["t","entertainment","Entertainment"]];
 const ROW_MAX = 24, PAGE = 120;
+const hasCat = (c, v) => ("," + (c.t || "") + ",").includes("," + v + ",");
 const D = { live:null, iptv:null, cams:null, countries:{}, cats:{} };
 let S = { favs:[], multi:[], locked:false, max:6 };
 let view = "home", B = null, hist = [];
@@ -193,7 +200,7 @@ function renderHome() {
   if (D.cams) { if (D.cams.length) h += row("Live Cams around the world", D.cams, { more: "cams" }); }
   else h += '<div class="status">Finding live cams…</div>';
   if (D.iptv) for (const [f, v, name] of IPTV_ROWS) {
-    const l = D.iptv.filter(c => (f === "c" ? c.c : c.t) === v); h += row(name, l, { more: "iptv:" + f + ":" + v }); }
+    const l = D.iptv.filter(c => f === "c" ? c.c === v : hasCat(c, v)); h += row(name, l, { more: "iptv:" + f + ":" + v }); }
   $("#rows").innerHTML = h;
   restoreFocus(keep);
 }
@@ -212,13 +219,13 @@ function openBrowse(kind, filt, searchFocus) {
   hist.push(view === "browse" ? { ...B } : null);
   B = { kind, f: filt ? filt.f : "", v: filt ? filt.v : "", q: "", fav: false, shown: 0 };
   show("browse"); $("#q").value = ""; drawBrowse(true);
-  if (searchFocus) $("#q").focus(); else first("#browse .chip, #browse .card");
+  if (searchFocus) { $("#q").focus(); typeSearch(); } else first("#browse .chip, #browse .card");
 }
 function src() { return B.kind === "iptv" ? D.iptv : B.kind === "cams" ? D.cams : D.live; }
 function filtered() {
   const q = B.q.toLowerCase(); let l = src() || [];
   if (B.fav) l = l.filter(c => S.favs.includes(c.id));
-  if (B.f) l = l.filter(c => (B.f === "c" ? c.c : B.f === "g" ? c.s : c.t) === B.v);
+  if (B.f) l = l.filter(c => B.f === "t" ? hasCat(c, B.v) : (B.f === "c" ? c.c : c.s) === B.v);
   if (q) l = l.filter(c => (c.n + " " + c.s).toLowerCase().includes(q));
   return l;
 }
@@ -231,8 +238,8 @@ function drawBrowse(chips) {
     let a = `<button class="chip f${B.fav ? " on" : ""}" data-chip="fav">★ My List</button>` + ch("All", "", "");
     let b = "";
     if (B.kind === "iptv") {
-      const cats = {}; all.forEach(c => cats[c.t] = 1);
-      a += Object.keys(cats).sort().map(t => ch(D.cats[t] || t, "t", t)).join("");
+      const cats = {}; all.forEach(c => (c.t || "").split(",").forEach(t => { if (t.trim()) cats[t.trim()] = 1; }));
+      a += Object.keys(cats).sort((x, y) => (D.cats[x] || x).localeCompare(D.cats[y] || y)).map(t => ch(D.cats[t] || t[0].toUpperCase() + t.slice(1), "t", t)).join("");
       const cs = {}; all.forEach(c => cs[c.c] = 1);
       b = ["PK"].concat(Object.keys(cs).filter(c => c !== "PK").sort((x, y) => (D.countries[x] || x).localeCompare(D.countries[y] || y)))
         .filter(c => cs[c]).map(c => ch(D.countries[c] || c, "c", c)).join("");
@@ -341,7 +348,8 @@ function focusables() {
   return [...document.querySelectorAll(scope ? "#overlay .f" : ".bar .f, #" + view + " .f")].filter(e => e.offsetParent !== null);
 }
 function first(sel) { const e = document.querySelector(sel); if (e) { e.focus({ preventScroll: true }); reveal(e); } else focusables()[0] && focusables()[0].focus(); }
-function reveal(e) { e.scrollIntoView({ block: "nearest", inline: "nearest" }); if (e.closest(".bar")) return;
+function reveal(e) { if (e.closest(".bar")) { e.scrollIntoView({ block: "nearest", inline: "nearest" }); scrollTo(0, 0); return; }
+  e.scrollIntoView({ block: "nearest", inline: "nearest" });
   const r = e.getBoundingClientRect(); if (r.top < 90) scrollBy(0, r.top - 110); }
 function move(dir) {
   const cur = document.activeElement, all = focusables();
@@ -366,11 +374,21 @@ function move(dir) {
 document.addEventListener("keydown", e => {
   const k = e.key, inInput = document.activeElement && document.activeElement.tagName === "INPUT";
   const dir = { ArrowLeft: "L", ArrowRight: "R", ArrowUp: "U", ArrowDown: "D" }[k];
-  if (dir) { if (inInput && (dir === "L" || dir === "R")) return; e.preventDefault(); move(dir); return; }
+  if (dir) { if (inInput && !document.activeElement.readOnly && (dir === "L" || dir === "R")) return; e.preventDefault(); move(dir); return; }
   if (k === "Enter" && !inInput) e.preventDefault();
   if ((k === "Escape" || k === "Backspace") && !inInput && !native) { e.preventDefault(); goBack(); }
 });
-document.addEventListener("keyup", e => { if (e.key === "Enter" && document.activeElement.tagName !== "INPUT") { e.preventDefault(); activate(document.activeElement); } });
+const q = $("#q");
+function typeSearch() { q.readOnly = false; q.blur(); q.focus(); q.click(); }
+q.addEventListener("blur", () => { q.readOnly = true; });
+q.addEventListener("keydown", e => { if (e.key === "Enter" && !q.readOnly) { e.preventDefault(); q.blur(); q.focus({ preventScroll: true }); } });
+q.addEventListener("pointerdown", () => { if (q.readOnly) q.readOnly = false; });
+document.addEventListener("keyup", e => {
+  if (e.key !== "Enter") return;
+  const a = document.activeElement;
+  if (a === q) { if (q.readOnly) typeSearch(); return; }
+  e.preventDefault(); activate(a);
+});
 document.addEventListener("click", e => { const el = e.target.closest(".f"); if (el && e.detail > 0) activate(el); });
 document.addEventListener("contextmenu", e => { const el = e.target.closest(".f"); if (el) { e.preventDefault(); el.focus({ preventScroll: true }); onHold(); } });
 
