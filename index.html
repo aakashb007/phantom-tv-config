@@ -20,8 +20,8 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .bar { position:fixed; top:0; left:0; right:0; z-index:20; display:flex; align-items:center; gap:6px; padding:18px 48px 14px;
   background:linear-gradient(var(--bg) 60%, #0a070700); }
 .logo { display:flex; align-items:center; gap:10px; font-weight:700; font-size:20px; letter-spacing:.5px; margin-right:22px; white-space:nowrap; }
-.logo .mk { width:36px; height:36px; border-radius:10px; background:linear-gradient(180deg,var(--red),var(--red2)); display:flex; align-items:center; justify-content:center; }
-.logo .mk svg { width:16px; height:16px; fill:#fff; }
+.logo .mk { width:36px; height:34px; display:flex; }
+.logo .mk svg { width:100%; height:100%; }
 .logo b { color:var(--red); }
 .nav { padding:7px 14px; border-radius:18px; font-size:15px; color:var(--grey); white-space:nowrap; }
 .nav:focus, .nav:hover { background:var(--red); color:#fff; }
@@ -104,7 +104,7 @@ body.athome .navs { display:none; }
 @media (max-width:700px) {
   /* phone: logo + credit on one line, the menu scrolls sideways below; the bar stays above the page instead of over it */
   .bar { position:sticky; background:var(--bg); padding:10px 0 8px 14px; flex-wrap:wrap; row-gap:6px; }
-  .logo { font-size:17px; } .logo .mk { width:30px; height:30px; } .side { padding-right:14px; } .clock { font-size:15px; }
+  .logo { font-size:17px; } .logo .mk { width:30px; height:28px; } .side { padding-right:14px; } .clock { font-size:15px; }
   .navs { order:3; width:100%; overflow-x:auto; scrollbar-width:none; padding-right:14px; } .navs::-webkit-scrollbar { display:none; }
   #home { padding-top:4px; } .cats { grid-template-columns:repeat(3, 1fr); gap:10px; padding:8px 14px; } .cat { height:84px; font-size:14px; }
   .row h2, .status { padding-left:14px; padding-right:14px; } .strip { padding-left:14px; padding-right:14px; gap:8px; }
@@ -115,7 +115,7 @@ body.athome .navs { display:none; }
 </head>
 <body class="athome">
 <div class="bar">
-  <div class="logo"><span class="mk"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>PHANTOM <b>LIVE TV</b></div>
+  <div class="logo"><span class="mk"><svg viewBox="78 86 358 340"><defs><linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d1516"/><stop offset="1" stop-color="#070506"/></linearGradient><linearGradient id="lr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b43"/><stop offset="1" stop-color="#c20812"/></linearGradient><linearGradient id="ls" gradientUnits="userSpaceOnUse" x1="0" y1="160" x2="0" y2="420"><stop offset="0" stop-color="#4a0307"/><stop offset=".45" stop-color="#9c0710"/><stop offset="1" stop-color="#d00b16"/></linearGradient></defs><rect x="84" y="92" width="26" height="328" rx="8" fill="#e01520" opacity=".25"/><rect x="126" y="92" width="38" height="328" rx="9" fill="#e01520" opacity=".5"/><g transform="translate(34 0)" opacity="1"><path fill="url(#ls)" d="M146 164h72v246a10 10 0 0 1-10 10h-52a10 10 0 0 1-10-10Z"/><path fill="url(#lr)" d="M156 92H282a110 110 0 0 1 0 220H218V240H280a38 38 0 0 0 0-76H146V102a10 10 0 0 1 10-10Z"/></g></svg></span>PHANTOM <b>LIVE TV</b></div>
   <div class="navs">
   <button class="nav f" data-go="home">Home</button>
   <button class="nav f" data-go="live">Live TV</button>
