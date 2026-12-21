@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if (window.app && app.tv && app.tv()) document.querySelector("meta[name=viewport]").content = "width=960";</script>
 <title>Phantom Live TV</title>
 <style>
 :root { --bg:#0a0707; --red:#e50914; --red2:#b20710; --panel:#ffffff0b; --line:#ffffff1a; --white:#fff4f4; --grey:#c9b8b8; --dim:#a08b8b; }
@@ -92,6 +93,13 @@ body.athome .navs { display:none; }
   z-index:60; font-size:15px; opacity:0; transition:opacity .2s; pointer-events:none; }
 #toast.on { opacity:1; }
 .status { color:var(--dim); padding:10px 48px 0; font-size:14px; }
+
+/* older TV browsers: no flex gap (before Chrome 84), no inset (before 87) */
+@supports not (inset:0) {
+  .shade { top:0; left:0; right:0; bottom:0; }
+  .logo > * + *, .row h2::after { margin-left:10px; } .navs > * + *, .chips > * + * { margin-left:6px; }
+  .strip > * + *, .bhead > * + * { margin-left:14px; } .cat .ic { margin-bottom:10px; }
+}
 
 @media (max-width:700px) {
   /* phone: logo + credit on one line, the menu scrolls sideways below; the bar stays above the page instead of over it */
