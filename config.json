@@ -3,5 +3,19 @@
   "ytUserAgent": "com.google.android.youtube/20.10.38 (Linux; U; Android 14) gzip",
   "webUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36",
   "ytWebClientVersion": "2.20251201.01.00",
-  "preferIPv6": true
+  "preferIPv6": true,
+  "_backups": "When YouTube refuses (busy), these channels play the broadcaster's own public stream instead. Key = @handle from live_channels.txt.",
+  "backups": {
+    "@ArynewsTvofficial": "https://arynewsm.aryzap.com/v1/0183ef4f7c260b8ed5941a38bc84/0183ef4fadde0b8ed5941a38bc87/main.m3u8",
+    "@DunyanewsOfficial": "https://imob.dunyanews.tv/livehd/ngrp:dunyalivehd_2_all/playlist.m3u8",
+    "@aljazeeraenglish": "https://live-hls-apps-aje-fa.getaj.net/AJE/01.m3u8",
+    "@aljazeera": "https://live-hls-apps-aja-fa.getaj.net/AJA/01.m3u8",
+    "@trtworld": "https://tv-trtworld.medya.trt.com.tr/master.m3u8",
+    "@France24_en": "https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_5000.m3u8",
+    "@dwnews": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8",
+    "@channelnewsasia": "https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index.m3u8",
+    "@NHKWORLDJAPAN": "https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8",
+    "@SkyNewsArabia": "https://stream.skynewsarabia.com/hls/sna.m3u8",
+    "@AlArabiya": "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8"
+  }
 }
